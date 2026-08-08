@@ -1,0 +1,15 @@
+Fournisseur(id SERIAL PRIMARY KEY, nom VARCHAR(20) NOT NULL , telephone VARCHAR(20) NOT NULL UNIQUE, adresse VARCHAR(20) NOT NULL)
+Approvisionnement(id SERIAL PRIMARY KEY, refBL VARCHAR(20) NOT NULL UNIQUE,statut_id INT,fournisseur_id INT, date DEFAULT CURRENT-DATE )
+Statut(id SERIAL PRIMARY KEY, nom VARCHAR(20) NOT NULL UNIQUE) 
+Article(id SERIAL PRIMARY KEY, libelle VARCHAR(20) NOT NULL,fournisseur_id,  prixAchat NUMERIC(10,2), qteStock INT>0)
+LigneAppro(id SERIAL PRIMARY KEY,approvisionnement_id INT, article_id INT, prixAchatReel NUMERIC(10,2), qteAppro INT, qteRecue INT)
+
+Article"1".."0..*"LigneAppro
+Approvisionnement"1".."0..*"LigneAppro
+Approvisionnement"0..*".."1"Fournisseur
+Approvisionnement"0..*".."1"Statut
+Fournisseur"1".."0..*"Article
+
+
+
+@enduml
